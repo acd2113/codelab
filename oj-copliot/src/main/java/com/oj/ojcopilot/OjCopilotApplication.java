@@ -44,15 +44,12 @@ public class OjCopilotApplication {
             if (admin == null) {
                 admin = new Admin();
                 admin.setAccount("admin");
-                // 生成随机12位初始密码，仅首次启动时打印到日志
-                String defaultPassword = java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+                // 固定管理员初始密码
+                String defaultPassword = "123456";
                 admin.setPassword(passwordEncoder.encode(defaultPassword));
                 adminRepository.save(admin);
-                logger.info("============================================================");
-                logger.info("Admin account created. Initial credentials:");
-                logger.info("  account: admin");
-                logger.info("  password: {}  <-- SAVE THIS, it will NOT be shown again", defaultPassword);
-                logger.info("============================================================");
+                logger.info("Admin account initialized with default credentials.");
+                logger.info("  account: admin / password: 123456");
             }
         };
     }

@@ -1,6 +1,6 @@
 <div align="center">
   <img src="screenshots/codelab-logo.png" alt="CodeLab OJ" height="80" />
-  <h1>CodeLab OJ</h1>
+  <h1>CodeLab OJ-代码实验室</h1>
   <p>开源在线判题与编程学习平台 — 前后端分离全栈项目</p>
 
   [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.6-brightgreen?logo=springboot)](https://spring.io/projects/spring-boot)
@@ -74,21 +74,32 @@
 
 ## 🛠 技术栈
 
-| 层级 | 技术 |
-|------|------|
-| 后端框架 | Spring Boot 4.0.6 + Spring Framework 7 |
-| 认证安全 | JWT 双 Token（Access + Refresh）httpOnly Cookie，接口限流 |
-| 数据库 | MySQL 8.0 + JPA/Hibernate + Flyway 数据库版本迁移 |
-| 缓存 | Redis 7 + Spring Cache |
-| 消息队列 | RabbitMQ 3（异步判题、邮件发送） |
-| 前端框架 | Vue 3 Composition API + Pinia 状态管理 + Vue Router |
-| UI 组件库 | Element Plus + 自定义 CSS 变量主题（亮色 / 暗色） |
-| 编辑器 | Monaco Editor（代码编辑）+ Tiptap（富文本）+ highlight.js（语法高亮） |
-| 图表 | ECharts 6（管理面板、热力图） |
-| 国际化 | vue-i18n（中文 / 英文） |
-| 构建工具 | Maven 3.9（后端）+ Vite 8（前端） |
-| 部署 | Docker Compose 一键部署，Nginx 反向代理 |
-| 监控 | Spring Actuator + Prometheus |
+### 后端
+
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.6-brightgreen?style=for-the-badge&logo=springboot)
+![Spring Security](https://img.shields.io/badge/JWT-双Token-black?style=for-the-badge&logo=jsonwebtokens)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge&logo=mysql)
+![Redis](https://img.shields.io/badge/Redis-7-red?style=for-the-badge&logo=redis)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-3-orange?style=for-the-badge&logo=rabbitmq)
+![Flyway](https://img.shields.io/badge/Flyway-迁移-red?style=for-the-badge&logo=flyway)
+![Spring Actuator](https://img.shields.io/badge/Actuator-Prometheus-green?style=for-the-badge&logo=prometheus)
+
+### 前端
+
+![Vue](https://img.shields.io/badge/Vue-3.5-blue?style=for-the-badge&logo=vuedotjs)
+![Pinia](https://img.shields.io/badge/Pinia-状态管理-yellow?style=for-the-badge&logo=vuedotjs)
+![Element Plus](https://img.shields.io/badge/Element_Plus-UI-blue?style=for-the-badge&logo=element)
+![Monaco Editor](https://img.shields.io/badge/Monaco-编辑器-blueviolet?style=for-the-badge&logo=visualstudiocode)
+![Tiptap](https://img.shields.io/badge/Tiptap-富文本-black?style=for-the-badge&logo=tiptap)
+![ECharts](https://img.shields.io/badge/ECharts-6-red?style=for-the-badge&logo=apacheecharts)
+![vue-i18n](https://img.shields.io/badge/vue--i18n-国际化-teal?style=for-the-badge&logo=i18next)
+
+### 构建与部署
+
+![Maven](https://img.shields.io/badge/Maven-3.9-red?style=for-the-badge&logo=apachemaven)
+![Vite](https://img.shields.io/badge/Vite-8-purple?style=for-the-badge&logo=vite)
+![Docker](https://img.shields.io/badge/Docker_Compose-部署-blue?style=for-the-badge&logo=docker)
+![Nginx](https://img.shields.io/badge/Nginx-反向代理-green?style=for-the-badge&logo=nginx)
 
 ---
 

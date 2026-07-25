@@ -211,6 +211,11 @@ chmod +x deploy.sh
 适合快速体验或生产环境，一条命令启动所有服务（含后端、前端 Nginx、判题沙箱）。
 
 ```bash
+# 1. 克隆项目
+git clone https://github.com/YOUR_USERNAME/codelab-oj.git
+cd codelab-oj
+
+# 2. Docker一键部署（自动检查环境 → 生成配置 → 启动前后端）
 chmod +x deploy.sh
 ./deploy.sh --docker
 ```

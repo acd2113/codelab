@@ -74,6 +74,8 @@
 
 ## 🛠 技术栈
 
+<img src="screenshots/image.png" alt="技术栈" width="100%" />
+
 | 层级 | 技术 |
 |------|------|
 | 后端框架 | Spring Boot 4.0.6 + Spring Framework 7 |
@@ -89,8 +91,6 @@
 | 构建工具 | Maven 3.9（后端）+ Vite 8（前端） |
 | 部署 | Docker Compose 一键部署，Nginx 反向代理 |
 | 监控 | Spring Actuator + Prometheus |
-
-<img src="screenshots/image.png" alt="技术栈" width="100%" />
 
 ---
 

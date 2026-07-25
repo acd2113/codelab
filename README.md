@@ -13,13 +13,13 @@
   [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
   <p>
+    <a href="https://codelab.chat"><strong>🌐 在线体验</strong></a>
+    &nbsp;&middot;&nbsp;
     <a href="#-快速开始"><strong>🚀 快速开始</strong></a>
     &nbsp;&middot;&nbsp;
     <a href="#-核心功能"><strong>✨ 核心功能</strong></a>
     &nbsp;&middot;&nbsp;
     <a href="#-界面预览"><strong>📸 界面预览</strong></a>
-    &nbsp;&middot;&nbsp;
-    <a href="#-项目亮点"><strong>🌟 项目亮点</strong></a>
   </p>
 </div>
 

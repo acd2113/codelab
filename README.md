@@ -24,7 +24,7 @@
 - [📸 界面预览](#-界面预览)
 - [🚀 快速开始](#-快速开始)
 - [📂 项目结构](#-项目结构)
-- [🤝 贡献指南](#-贡献指南)
+- [🤝 贡献](#-贡献)
 - [📄 开源协议](#-开源协议)
 
 ---
@@ -260,36 +260,9 @@ codelab/
 
 ---
 
-## 🤝 贡献指南
+## 🤝 贡献
 
-欢迎任何形式的贡献：Issue 报告、Feature Request、文档改进、PR 提交。
-
-### 贡献流程
-
-1. **Fork** 本仓库
-2. 基于 `main` 分支创建 feature 分支：
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. 提交你的改动，commit message 遵循 [Conventional Commits](https://www.conventionalcommits.org/)：
-   ```
-   feat: add Go language support
-   fix: resolve submission timeout in large testcases
-   docs: update deployment guide
-   ```
-4. 确保前后端均能正常启动，无报错
-5. 推送到你的 Fork 仓库并提交 **Pull Request**
-
-### 代码规范
-
-- **后端**：遵循 Java 标准命名，Controller 负责路由、Service 负责业务、Repository 负责数据访问。新增实体需配套 Flyway 迁移脚本。
-- **前端**：使用 Vue 3 Composition API（`<script setup>`），组件按功能拆分，API 调用统一放在 `api/` 目录下。
-- **提交前**：后端 `mvn compile` 通过，前端 `npm run build` 通过。
-
-### Issue 规范
-
-- Bug 报告：提供复现步骤、预期行为、实际行为、环境信息（OS / 浏览器 / Java 版本）
-- Feature Request：描述需求场景和期望效果，讨论实现方案后再开工
+欢迎提交 Issue 和 Pull Request。
 
 ---
 

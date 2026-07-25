@@ -206,6 +206,17 @@ chmod +x deploy.sh
 
 访问 `http://localhost:5173`。
 
+### Docker Compose 一键部署
+
+适合快速体验或生产环境，一条命令启动所有服务（含后端、前端 Nginx、判题沙箱）。
+
+```bash
+chmod +x deploy.sh
+./deploy.sh --docker
+```
+
+访问 `http://localhost`，前端运行在 80 端口。
+
 ### 源码手动部署
 
 下载源码 ZIP 解压后，前后端分开启动。
@@ -240,16 +251,6 @@ npm run dev
 
 访问 `http://localhost:5173`。
 
-### Docker Compose 一键部署
-
-适合快速体验或生产环境，一条命令启动所有服务（含后端、前端 Nginx、判题沙箱）。
-
-```bash
-chmod +x deploy.sh
-./deploy.sh --docker
-```
-
-访问 `http://localhost`，前端运行在 80 端口。
 
 ### 默认账号
 

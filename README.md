@@ -195,58 +195,25 @@
 
 适合开发调试，前后端分开启动，支持热重载。
 
-也可以直接运行一键脚本：
-
 ```bash
-bash deploy.sh
-```
-
-**1. 克隆项目**
-
-```bash
+# 1. 克隆项目
 git clone https://github.com/YOUR_USERNAME/codelab-oj.git
 cd codelab-oj
+
+# 2. 一键部署（自动检查环境 → 生成配置 → 启动前后端）
+chmod +x deploy.sh
+./deploy.sh
 ```
 
-**2. 配置环境变量**
-
-```bash
-cp .env.example .env
-```
-
-编辑 `.env`，填入 MySQL、Redis、RabbitMQ 密码和邮件 SMTP 信息。
-
-**3. 启动基础设施**
-
-```bash
-docker compose up -d mysql redis rabbitmq
-```
-
-等待所有容器 healthy。
-
-**4. 启动后端**
-
-```bash
-cd oj-copliot
-./mvnw spring-boot:run "-Dspring-boot.run.profiles=dev"
-```
-
-**5. 启动前端**
-
-```bash
-cd oj-frontend
-npm install
-npm run dev
-```
-
-访问 `http://localhost:5173`，前端自动代理 API 请求到后端 `:8080`。
+访问 `http://localhost:5173`。
 
 ### Docker Compose 一键部署
 
 适合快速体验或生产环境，一条命令启动所有服务（含后端、前端 Nginx、判题沙箱）。
 
 ```bash
-bash deploy.sh
+chmod +x deploy.sh
+./deploy.sh --docker
 ```
 
 访问 `http://localhost`，前端运行在 80 端口。

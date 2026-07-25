@@ -34,6 +34,7 @@
 - [📸 界面预览](#-界面预览)
 - [🚀 本地部署](#-本地部署)
   - [前后端部署](#前后端部署)
+  - [源码手动部署](#源码手动部署)
   - [Docker Compose 一键部署](#docker-compose-一键部署)
 - [📂 项目结构](#-项目结构)
 - [🤝 贡献](#-贡献)
@@ -193,7 +194,7 @@
 
 ### 前后端部署
 
-适合开发调试，前后端分开启动，支持热重载。
+clone 项目后一键启动，适合开发调试，支持热重载。
 
 ```bash
 # 1. 克隆项目
@@ -203,6 +204,40 @@ cd codelab-oj
 # 2. 一键部署（自动检查环境 → 生成配置 → 启动前后端）
 chmod +x deploy.sh
 ./deploy.sh
+```
+
+访问 `http://localhost:5173`。
+
+### 源码手动部署
+
+下载源码 ZIP 解压后，前后端分开启动。
+
+**1. 配置环境变量**
+
+```bash
+cp .env.example .env
+# 编辑 .env 填入 MySQL、Redis、RabbitMQ 密码和 SMTP 信息
+```
+
+**2. 启动基础设施**
+
+```bash
+docker compose up -d mysql redis rabbitmq
+```
+
+**3. 启动后端**
+
+```bash
+cd oj-copliot
+./mvnw spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
+
+**4. 启动前端**
+
+```bash
+cd oj-frontend
+npm install
+npm run dev
 ```
 
 访问 `http://localhost:5173`。

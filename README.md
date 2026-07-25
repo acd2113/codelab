@@ -42,6 +42,8 @@
 
 ## ✨ 核心功能
 
+<img src="screenshots/image123.png" alt="核心功能" width="100%" />
+
 ### 判题系统
 
 支持 Java、C++、C、Python、Go 五种语言在线提交，Monaco Editor 提供语法高亮与智能补全。提交通过 RabbitMQ 异步入队，JudgeConsumer 在 Docker 沙箱中编译执行并比对输出，杜绝恶意代码影响宿主机。支持标准判题（比对 stdout）与 SPJ 自定义判题，评测结果覆盖 AC、WA、TLE、MLE、RE、CE。

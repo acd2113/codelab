@@ -246,9 +246,7 @@ npm run dev
 适合快速体验或生产环境，一条命令启动所有服务（含后端、前端 Nginx、判题沙箱）。
 
 ```bash
-cp .env.example .env
-# 编辑 .env 填入密码等信息
-docker compose up -d --build
+bash deploy.sh
 ```
 
 访问 `http://localhost`，前端运行在 80 端口。

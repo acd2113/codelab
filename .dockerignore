@@ -1,0 +1,33 @@
+# 数据库备份（157MB，构建不需要）
+sql/
+
+# RabbitMQ 配置（build 不需要）
+rabbitmq/
+
+# 前端源码 & node_modules（前端有自己的 Dockerfile）
+oj-frontend/
+
+# 后端源码 & 构建缓存
+oj-copliot/src/
+oj-copliot/target/
+oj-copliot/.mvn/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 部署脚本
+deploy.sh
+ssl-setup.sh
+pack-deploy.sh
+DEPLOY.md
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db

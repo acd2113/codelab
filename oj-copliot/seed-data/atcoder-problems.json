@@ -1,0 +1,92 @@
+[
+  {
+    "title": "[ABC200-A] A",
+    "difficulty": "EASY",
+    "tags": "",
+    "description": "In what century is the year `N`?\r\nWhat is century?\r\nA century is a period of 100 years. For example, the `1`-st century consists of the years `1` through `100`, the `2`-nd century consists of the years `101` through `200`, and so on.",
+    "inputDesc": "Input is given from Standard Input in the following format:\r\n\n```\n`N`\r\n```",
+    "outputDesc": "Print the answer as an integer.",
+    "constraints": "- `1 \\le N \\le 3000`",
+    "testCases": [
+      {
+        "input": "2021",
+        "output": "21",
+        "isShow": true,
+        "sortOrder": 1
+      },
+      {
+        "input": "200",
+        "output": "2",
+        "isShow": true,
+        "sortOrder": 2
+      }
+    ],
+    "userId": 1,
+    "timeLimit": 2000,
+    "memoryLimit": 1048576
+  },
+  {
+    "title": "[ABC200-B] B",
+    "difficulty": "EASY",
+    "tags": "字符串",
+    "description": "You are given an integer `N`.\n\r\nDo the following operation `K` times on it and print the resulting integer.\r\n- If `N` is a multiple of `200`, divide it by `200`.\n\r\n- Otherwise, see `N` as a string and append `200` to the end of it.For example, `7` would become `7200` and `1234` would become `1234200`.",
+    "inputDesc": "Input is given from Standard Input in the following format:\r\n\n```\n`N` `K`\r\n```",
+    "outputDesc": "Print the answer as an integer.",
+    "constraints": "- All values in input are integers.\n\r\n- `1 \\le N \\le 10^5`\n\r\n- `1 \\le K \\le 20`",
+    "testCases": [
+      {
+        "input": "2021 4",
+        "output": "50531",
+        "isShow": true,
+        "sortOrder": 1
+      },
+      {
+        "input": "40000 2",
+        "output": "1",
+        "isShow": true,
+        "sortOrder": 2
+      },
+      {
+        "input": "8691 20",
+        "output": "84875488281",
+        "isShow": true,
+        "sortOrder": 3
+      }
+    ],
+    "userId": 1,
+    "timeLimit": 2000,
+    "memoryLimit": 1048576
+  },
+  {
+    "title": "[ABC200-C] C",
+    "difficulty": "MEDIUM",
+    "tags": "",
+    "description": "Ringo loves the integer `200`. Solve the problem below for him.\n\r\nGiven a sequence `A` of `N` positive integers, find the pair of integers `(i, j)` satisfying all of the following conditions:\r\n- `1 \\le i < j \\le N`;\n\r\n- `A_i - A_j` is a multiple of `200`.",
+    "inputDesc": "Input is given from Standard Input in the following format:\r\n\n```\n`N`\r\n`A_1` `A_2` `\\dots` `A_N`\r\n```",
+    "outputDesc": "Print the answer as an integer.",
+    "constraints": "- All values in input are integers.\n\r\n- `2 \\le N \\le 2 \\times 10^5`\n\r\n- `1 \\le A_i \\le 10^9`",
+    "testCases": [
+      {
+        "input": "6\r\n123 223 123 523 200 2000",
+        "output": "4",
+        "isShow": true,
+        "sortOrder": 1
+      },
+      {
+        "input": "5\r\n1 2 3 4 5",
+        "output": "0",
+        "isShow": true,
+        "sortOrder": 2
+      },
+      {
+        "input": "8\r\n199 100 200 400 300 500 600 200",
+        "output": "9",
+        "isShow": true,
+        "sortOrder": 3
+      }
+    ],
+    "userId": 1,
+    "timeLimit": 2000,
+    "memoryLimit": 1048576
+  }
+]

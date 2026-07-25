@@ -1,0 +1,119 @@
+server:
+  shutdown: graceful
+  max-http-request-header-size: 16KB
+  tomcat:
+    connection-timeout: 30000
+    keep-alive-timeout: 15000
+    max-http-form-post-size: 10MB
+    threads:
+      max: 50           # 2C2G 机器，50 线程合理
+      min-spare: 5      # 最小空闲线程
+    accept-count: 30    # 请求队列大小
+    max-connections: 100 # 最大连接数
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/oj?useUnicode=true&connectionTimeZone=Asia/Shanghai&characterEncoding=utf8&useSSL=true
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 300000
+      connection-timeout: 10000
+      leak-detection-threshold: 60000
+      validation-timeout: 3000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+  mail:
+    host: smtp.zoho.com.cn
+    port: 465
+    username: ${SPRING_MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.socketFactory.port: 465
+      mail.smtp.socketFactory.class: javax.net.ssl.SSLSocketFactory
+      mail.smtp.socketFactory.fallback: false
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: ${SPRING_RABBITMQ_USERNAME}
+    password: ${SPRING_RABBITMQ_PASSWORD}
+    listener:
+      simple:
+        concurrency: 1
+        max-concurrency: 2
+        prefetch: 1
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: ${SPRING_DATA_REDIS_PASSWORD}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 4
+          max-idle: 4
+          min-idle: 0
+  cache:
+    type: redis
+    redis:
+      time-to-live: 120000
+      cache-null-values: false
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 5MB
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+# 注：生产环境需禁用Swagger，通过 SWAGGER_ENABLED 环境变量控制，默认关闭
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+    path: /v3/api-docs
+
+# Actuator 健康检查 + Prometheus 监控指标（F16+F17）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    mail:
+      enabled: false
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+app:
+  upload-dir: uploads
+  cookie:
+    secure: ${COOKIE_SECURE:true}
+  maintenance-mode: ${MAINTENANCE_MODE:false}

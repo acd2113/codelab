@@ -1,0 +1,2 @@
+-- MySQL 初始化：设置字符集
+CREATE DATABASE IF NOT EXISTS oj CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

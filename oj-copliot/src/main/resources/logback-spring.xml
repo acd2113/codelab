@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- ===== 可配置属性 ===== -->
+    <property name="LOG_PATH" value="${LOG_PATH:-logs}"/>
+    <property name="LOG_FILE" value="${LOG_FILE:-oj-copilot}"/>
+    <property name="MAX_HISTORY" value="${LOGBACK_MAX_HISTORY:-7}"/>
+    <property name="MAX_FILE_SIZE" value="${LOGBACK_MAX_FILE_SIZE:-10MB}"/>
+    <property name="TOTAL_SIZE_CAP" value="${LOGBACK_TOTAL_SIZE_CAP:-100MB}"/>
+
+    <!-- ============================== -->
+    <!-- 默认 / dev 环境：彩色控制台输出 -->
+    <!-- ============================== -->
+    <springProfile name="!json-log">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%thread] %cyan(%logger{36}) - %msg%n</pattern>
+            </encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+
+        <!-- 项目包名：默认 INFO，可通过 LOGBACK_COM_OJ_LEVEL 环境变量调为 DEBUG 方便开发 -->
+        <logger name="com.oj" level="${LOGBACK_COM_OJ_LEVEL:-INFO}"/>
+
+        <!-- 框架日志：减少噪音 -->
+        <logger name="org.springframework" level="INFO"/>
+        <logger name="org.hibernate" level="WARN"/>
+        <logger name="org.springframework.security" level="WARN"/>
+    </springProfile>
+
+    <!-- ============================== -->
+    <!-- json-log 环境：JSON 格式输出（控制台 + 滚动文件） -->
+    <!-- 适用于 ELK / Loki / 日志采集 -->
+    <!-- ============================== -->
+    <springProfile name="json-log">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+                <includeContext>false</includeContext>
+                <timeZone>Asia/Shanghai</timeZone>
+            </encoder>
+        </appender>
+
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>${LOG_PATH}/${LOG_FILE}.json</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <!-- 按天滚动 + 单文件最大 10MB -->
+                <fileNamePattern>${LOG_PATH}/${LOG_FILE}.%d{yyyy-MM-dd}.%i.json</fileNamePattern>
+                <maxFileSize>${MAX_FILE_SIZE}</maxFileSize>
+                <maxHistory>${MAX_HISTORY}</maxHistory>
+                <totalSizeCap>${TOTAL_SIZE_CAP}</totalSizeCap>
+            </rollingPolicy>
+            <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+                <includeContext>false</includeContext>
+                <timeZone>Asia/Shanghai</timeZone>
+            </encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE"/>
+        </root>
+
+        <logger name="com.oj" level="INFO"/>
+    </springProfile>
+</configuration>

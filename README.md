@@ -90,6 +90,8 @@
 | 部署 | Docker Compose 一键部署，Nginx 反向代理 |
 | 监控 | Spring Actuator + Prometheus |
 
+<img src="screenshots/image.png" alt="技术栈" width="100%" />
+
 ---
 
 ## 🏗 系统架构

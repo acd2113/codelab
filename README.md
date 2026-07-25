@@ -15,7 +15,7 @@
   <p>
     <a href="https://codelab.chat"><strong>🌐 在线体验</strong></a>
     &nbsp;&middot;&nbsp;
-    <a href="#-快速开始"><strong>🚀 本地部署</strong></a>
+    <a href="#-本地部署"><strong>🚀 本地部署</strong></a>
     &nbsp;&middot;&nbsp;
     <a href="#-核心功能"><strong>✨ 核心功能</strong></a>
     &nbsp;&middot;&nbsp;
@@ -53,7 +53,6 @@
 
 ## ✨ 核心功能
 
-<img src="screenshots/image123.png" alt="核心功能" width="100%" />
 
 ### 判题系统
 
@@ -87,7 +86,6 @@
 
 ## 🛠 技术栈
 
-<img src="screenshots/image.png" alt="技术栈" width="100%" />
 
 | 层级 | 技术 |
 |------|------|

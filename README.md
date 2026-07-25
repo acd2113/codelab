@@ -196,7 +196,7 @@ clone 项目后一键启动，适合开发调试，支持热重载。
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/YOUR_USERNAME/codelab-oj.git
+git clone https://github.com/acd2113/codelab-oj.git
 cd codelab-oj
 
 # 2. 一键部署（自动检查环境 → 生成配置 → 启动前后端）
@@ -212,7 +212,7 @@ chmod +x deploy.sh
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/YOUR_USERNAME/codelab-oj.git
+git clone https://github.com/acd2113/codelab-oj.git
 cd codelab-oj
 
 # 2. Docker一键部署（自动检查环境 → 生成配置 → 启动前后端）
@@ -258,10 +258,10 @@ npm run dev
 
 
 ### 默认账号
-
+注：注册需要自行在.env中填入邮箱信息和授权码，这样就可以收到验证码了，QQ邮箱免费
 | 角色 | 用户名 | 密码 | 入口 |
 |------|--------|------|------|
-| 管理员 | `admin` | `123456` | `/system` |
+| 管理员 | `admin` | `123456` | `/system`(前台无入口，手动输入域名) |
 | 普通用户 | 自行注册 | — | `/login` |
 
 ---

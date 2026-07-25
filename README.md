@@ -15,7 +15,7 @@
   <p>
     <a href="https://codelab.chat"><strong>🌐 在线体验</strong></a>
     &nbsp;&middot;&nbsp;
-    <a href="#-快速开始"><strong>🚀 快速开始</strong></a>
+    <a href="#-快速开始"><strong>🚀 本地部署</strong></a>
     &nbsp;&middot;&nbsp;
     <a href="#-核心功能"><strong>✨ 核心功能</strong></a>
     &nbsp;&middot;&nbsp;
@@ -32,7 +32,7 @@
 - [🛠 技术栈](#-技术栈)
 - [🏗 系统架构](#-系统架构)
 - [📸 界面预览](#-界面预览)
-- [🚀 快速开始](#-快速开始)
+- [🚀 本地部署](#-本地部署)
 - [📂 项目结构](#-项目结构)
 - [🤝 贡献](#-贡献)
 - [📄 开源协议](#-开源协议)
@@ -42,11 +42,9 @@
 ## 🌟 项目亮点
 
 - **Docker 沙箱判题** — 每次提交在独立容器中编译运行，资源隔离、安全可靠，支持自定义判题镜像
-- **ACM / OI 双赛制** — 实时排行榜、罚时计算、首杀标记、虚拟参赛，覆盖竞赛全场景
 - **完整社区生态** — 文章、讨论、资料库、实时私信、活动 Feed，不只是判题工具
 - **管理后台开箱即用** — 数据面板、全量 CRUD、操作日志、系统设置、数据库备份，一行命令部署
 - **亮色 / 暗色双主题** — 全局 CSS 变量驱动，含 Monaco Editor IDE 暗色模式
-- **2C2G 即可运行** — 全链路针对低配服务器调优，JVM 256M、MySQL 96M buffer pool、Redis 48M 上限
 
 ---
 
@@ -180,7 +178,7 @@
 
 ---
 
-## 🚀 快速开始
+## 🚀 本地部署
 
 ### 环境要求
 
@@ -191,14 +189,18 @@
 | Maven | 3.9+ | 后端构建 |
 | Docker | 24+ | 基础设施容器（MySQL / Redis / RabbitMQ） |
 
-### 1. 克隆项目
+### 前后端部署
+
+适合开发调试，前后端分开启动，支持热重载。
+
+**1. 克隆项目**
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/codelab-oj.git
 cd codelab-oj
 ```
 
-### 2. 配置环境变量
+**2. 配置环境变量**
 
 ```bash
 cp .env.example .env
@@ -206,7 +208,7 @@ cp .env.example .env
 
 编辑 `.env`，填入 MySQL、Redis、RabbitMQ 密码和邮件 SMTP 信息。
 
-### 3. 启动基础设施
+**3. 启动基础设施**
 
 ```bash
 docker compose up -d mysql redis rabbitmq
@@ -214,14 +216,14 @@ docker compose up -d mysql redis rabbitmq
 
 等待所有容器 healthy。
 
-### 4. 启动后端
+**4. 启动后端**
 
 ```bash
 cd oj-copliot
 ./mvnw spring-boot:run "-Dspring-boot.run.profiles=dev"
 ```
 
-### 5. 启动前端
+**5. 启动前端**
 
 ```bash
 cd oj-frontend
@@ -230,6 +232,18 @@ npm run dev
 ```
 
 访问 `http://localhost:5173`，前端自动代理 API 请求到后端 `:8080`。
+
+### Docker Compose 一键部署
+
+适合快速体验或生产环境，一条命令启动所有服务（含后端、前端 Nginx、判题沙箱）。
+
+```bash
+cp .env.example .env
+# 编辑 .env 填入密码等信息
+docker compose up -d --build
+```
+
+访问 `http://localhost`，前端运行在 80 端口。
 
 ### 默认账号
 
